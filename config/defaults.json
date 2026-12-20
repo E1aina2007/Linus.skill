@@ -1,0 +1,22 @@
+{
+  "large_change_lines": 300,
+  "max_files": 40,
+  "rules": {
+    "api": {
+      "paths": ["*.proto", "*.graphql", "*.graphqls", "*.thrift", "*.d.ts", "openapi.*", "swagger.*", "**/api/*", "**/public/*"],
+      "check": "用旧调用方的输入核对返回值、错误语义和默认行为。"
+    },
+    "data": {
+      "paths": ["*.sql", "*.prisma", "**/migrations/*", "**/migration/*", "**/schema/*"],
+      "check": "用已有数据验证升级，检查新旧版本并行读写和回退。"
+    },
+    "build": {
+      "paths": ["Dockerfile*", "*.lock", "*-lock.json", "go.mod", "go.sum", "pyproject.toml", "requirements*.txt", "pom.xml", "build.gradle*", "package.json", "Cargo.toml", "*.csproj", "CMakeLists.txt", "Makefile", ".github/workflows/*"],
+      "check": "核对依赖、构建参数和最低运行版本，确认原有构建入口仍然可用。"
+    },
+    "test": {
+      "paths": ["**/test/*", "**/tests/*", "**/__tests__/*", "test_*", "*_test.*", "*.test.*", "*.spec.*", "*Test.java", "*Tests.cs"],
+      "check": "确认断言能捕获旧缺陷，并覆盖必须保持的行为。"
+    }
+  }
+}

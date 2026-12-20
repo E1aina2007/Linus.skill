@@ -1,0 +1,10 @@
+{
+  "large_change_lines": 200,
+  "max_files": 25,
+  "rules": {
+    "orders": {
+      "paths": ["services/orders/*", "clients/*/orders.*"],
+      "check": "用同一订单号重试两次，核对只创建一笔订单的约束。"
+    }
+  }
+}

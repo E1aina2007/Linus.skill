@@ -1,0 +1,4 @@
+interface:
+  display_name: "Linus 式工程评审"
+  short_description: "用中文审查代码、判断设计取舍、排查回归，给出兼容旧行为的最小方案"
+  default_prompt: "请用 $linus-skill 审查当前改动，指出可复现的兼容性问题，给出最小修复和回归用例。"

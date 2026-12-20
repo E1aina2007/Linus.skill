@@ -1,0 +1,60 @@
+# Python environments and generated files
+.venv/
+venv/
+/env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+*.whl
+
+# Tests, coverage and analysis caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.tox/
+.nox/
+.cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# Local credentials and settings. Keep shared examples and project rules.
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+*.key
+*.pem
+*.p12
+*.pfx
+/.linus-review.local.json
+
+# Local review output and packaged skills
+/reports/
+/linus-review.md
+/linus-review.json
+/build/
+/dist/
+/*.zip
+/*.tar.gz
+/*.skill
+
+# Editor, OS and temporary files
+.idea/
+.vscode/
+.vs/
+*.code-workspace
+.DS_Store
+Thumbs.db
+Desktop.ini
+/tmp/
+/.tmp/
+*.log
+*.tmp
+*.bak
+*.swp
+*.swo
+*~
