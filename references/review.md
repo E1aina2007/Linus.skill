@@ -2,12 +2,14 @@
 
 ## 生成清单
 
-从包含 `SKILL.md` 的目录运行。脚本只依赖 Python 3.9+ 标准库，比较版本时还需要本地 Git。Windows 也可用 `py -3` 代替 `python3`。`-B` 避免生成 Python 缓存。将示例中的项目路径和版本换成用户实际指定的值。
+脚本只依赖 Python 3.9+ 标准库，比较版本时还需要本地 Git。Windows 可用 `py -3` 代替 `python3`。`-B` 避免生成 Python 缓存。
+
+在目标项目根目录运行以下命令。将 `/path/to/linus-skill` 替换为当前 Agent 加载的 `SKILL.md` 所在目录，按实际情况替换基线和文件名。
 
 ```sh
-python3 -B scripts/review.py --root ../project
-python3 -B scripts/review.py --root ../project --base origin/main --format json
-python3 -B scripts/review.py --root ../project --files src/a.go "docs/接口 变更.md"
+python3 -B "/path/to/linus-skill/scripts/review.py" --root .
+python3 -B "/path/to/linus-skill/scripts/review.py" --root . --base origin/main --format json
+python3 -B "/path/to/linus-skill/scripts/review.py" --root . --files src/a.go "docs/接口 变更.md"
 ```
 
 各范围互斥。`--root` 默认指向当前目录，Git 模式会定位到所属仓库的根目录。用户只要求评审某个子目录时，按根目录相对路径筛选相关记录，或用 `--files` 查看指定文件的当前内容概况。
@@ -32,7 +34,7 @@ Git 命令在目标仓库根目录执行。重命名时同时传入原路径和�
 直接使用 [默认规则](../config/defaults.json) 即可。需定制时，参考 [项目示例](../config/project.example.json)。用下列命令在不改目标仓库的情况下试用示例。
 
 ```sh
-python3 -B scripts/review.py --root ../project --config config/project.example.json
+python3 -B "/path/to/linus-skill/scripts/review.py" --root . --config "/path/to/linus-skill/config/project.example.json"
 ```
 
 - 脚本默认叠加目标根目录下的 `.linus-review.json`。`--config PATH` 选择另一份项目配置，路径相对运行命令的目录。`--no-config` 只使用技能内置规则。比较历史版本时，项目配置仍取自当前磁盘。

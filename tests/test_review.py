@@ -2,6 +2,7 @@
 
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -58,6 +59,36 @@ class ReviewTests(unittest.TestCase):
 
     def report(self, *args, **kwargs):
         return json.loads(self.cli("--format", "json", *args, **kwargs).stdout)
+
+    def test_portable_skill_uses_its_own_scripts_and_the_target_project_rules(self):
+        # Install only the shared bundle, outside the project and without client metadata.
+        source = CLI.parents[1]
+        skill = self.root.parent / "技能 目录" / "linus-skill"
+        skill.mkdir(parents=True)
+        shutil.copyfile(source / "SKILL.md", skill / "SKILL.md")
+        for folder in ("config", "scripts", "references"):
+            shutil.copytree(source / folder, skill / folder)
+        self.put("scripts/review.py", "raise RuntimeError('project script ran')")
+        self.put("changes.py", "raise RuntimeError('project module imported')")
+        self.put("src/order.proto", "message Order {}\n")
+        rule = {"paths": ["src/*"], "check": "verify order id"}
+        self.put(".linus-review.json", json.dumps({"rules": {"orders": rule}}))
+
+        result = self.invoke(
+            sys.executable,
+            "-B",
+            str(skill / "scripts/review.py"),
+            "--root",
+            ".",
+            "--files",
+            "src/order.proto",
+            "--format",
+            "json",
+        )
+        report = json.loads(result.stdout)
+        self.assertEqual(Path(report["root"]), self.root)
+        self.assertEqual(set(report["checks"]), {"api", "orders"})
+        self.assertEqual(report["checks"]["orders"], rule["check"])
 
     def test_unborn_index_and_untracked(self):
         self.init()
